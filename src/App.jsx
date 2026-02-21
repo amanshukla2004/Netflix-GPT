@@ -1,12 +1,10 @@
-import "./App.css";
+
+import Body from "./Components/Body.jsx";
 
 function App() {
   return (
-    <div>
-      {" "}
-      <h1 className="text-3xl text-blue-500"> hi this is aman </h1>
-    </div>
-  );
+    <Body />
+  )
 }
 
 export default App;
