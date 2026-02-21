@@ -1,21 +1,27 @@
 import Header from "./Header";
+import { useNavigate } from "react-router-dom";
 
 import { bgLogin } from "../assets/asserts";
 import { useRef, useState } from "react";
 import { checkValidData } from "../utils/validate";
+import { updateProfile } from "firebase/auth";
 import {
   getAuth,
   createUserWithEmailAndPassword,
   signInWithEmailAndPassword,
 } from "firebase/auth";
 import { auth } from "../utils/firebase";
+import { useDispatch } from "react-redux";
+import { addUser } from "../utils/userSlice";
 
 const Login = () => {
+  const navigate = useNavigate();
   const [isSignInForm, setIsSignInForm] = useState(true);
   const toggleSignInFrom = () => {
     setIsSignInForm(!isSignInForm);
   };
-
+  const dispatch = useDispatch();
+  const name = useRef(null);
   const email = useRef(null);
   const password = useRef(null);
   const [errorMessage, setErrorMessage] = useState();
@@ -44,7 +50,30 @@ const Login = () => {
         .then((userCredential) => {
           // Signed up
           const user = userCredential.user;
-          console.log(user);
+
+          updateProfile(user, {
+            displayName: name.current.value,
+            photoURL:
+              "https://images.panda.org/assets/images/downloads/Jan2019/WWF_wallpaper_Jan2019_1440x900.jpg",
+          })
+            .then(async () => {
+              const { uid, email, displayName, photoURL } = auth.currentUser;
+              dispatch(
+                addUser({
+                  uid: uid,
+                  email: email,
+                  displayName: displayName,
+                  photoURL: photoURL,
+                }),
+              );
+              // name and avtaar was null -> to solve that problem below and above are the two soln
+              /* console.log(user);
+              await user.reload(); */
+              navigate("/browse");
+            })
+            .catch((error) => {
+              setErrorMessage(error.message);
+            });
         })
         .catch((error) => {
           const errorCode = error.code;
@@ -59,9 +88,8 @@ const Login = () => {
         password.current.value,
       )
         .then((userCredential) => {
-          // Signed in
           const user = userCredential.user;
-          // ...
+          navigate("/browse");
         })
         .catch((error) => {
           const errorCode = error.code;
@@ -87,6 +115,7 @@ const Login = () => {
         </h1>
         {!isSignInForm && (
           <input
+            ref={name}
             type="text"
             placeholder="Name"
             autoComplete="name"
