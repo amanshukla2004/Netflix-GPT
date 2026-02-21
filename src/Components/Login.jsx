@@ -1,12 +1,32 @@
 import Header from "./Header";
 
 import { bgLogin } from "../assets/asserts";
-import { useState } from "react";
+import { useRef, useState } from "react";
+import { checkValidData } from "../utils/validate";
 
 const Login = () => {
   const [isSignInForm, setIsSignInForm] = useState(true);
   const toggleSignInFrom = () => {
     setIsSignInForm(!isSignInForm);
+  };
+
+  const email = useRef(null);
+  const password = useRef(null);
+  const [errorMessage, setErrorMessage] = useState();
+
+  //
+  const handleButtonClick = () => {
+    console.log(email);
+    console.log(password);
+    console.log(email.current.value);
+    console.log(password.current.value);
+
+    // validate the form data
+    const message = checkValidData(email.current.value, password.current.value);
+    console.log(message);
+    setErrorMessage(message);
+
+    //Sign in / Sign Up.
   };
   return (
     <div>
@@ -16,38 +36,52 @@ const Login = () => {
       </div>
 
       {/* form starts from here */}
-      <form className="fixed w-3/12 my-40 mx-auto right-0 left-0 flex flex-col gap-8  z-50 bg-black/55 backdrop-blur-sm  text-white p-10 ">
+      <form 
+      onSubmit={(e) => e.preventDefault()}
+      className="fixed w-3/12 my-40 mx-auto right-0 left-0 flex flex-col gap-8  z-50 bg-black/55 backdrop-blur-sm  text-white p-10 ">
         <h1 className="font-bold text-4xl mx-4 p-2 w-full text-white/80">
           {isSignInForm ? "Sign In" : "Sign Up"}
         </h1>
-        {!isSignInForm && <input
-          type="text"
-          placeholder="Name"
-          autoComplete="name"
-          className="mx-4 p-4 bg-gray-500/40 rounded-lg"
-        />}
+        {!isSignInForm && (
+          <input
+            type="text"
+            placeholder="Name"
+            autoComplete="name"
+            className="mx-4 p-4 bg-gray-500/40 rounded-lg"
+          />
+        )}
         <input
+          ref={email}
           type="text"
           placeholder="Email Address"
           autoComplete="email"
           className="mx-4 p-4 bg-gray-500/40 rounded-lg"
         />
         <input
+          ref={password}
           type="password"
           placeholder="Password"
           autoComplete="current-password"
           className="mx-4 p-4 bg-gray-500/40  rounded-lg "
         />
+      
+        {errorMessage && <p className="text-red-400 font-bold text-lg p-4">
+          {errorMessage}
+        </p>}
         <button
+          onClick={handleButtonClick}
+          
           className="cursor-pointer mx-4 p-4 bg-red-600/70
         rounded-lg "
         >
           {isSignInForm ? "Sign In" : "Sign Up"}
         </button>
         <p className="mx-4 p-4 cursor-pointer" onClick={toggleSignInFrom}>
-          {isSignInForm ? "New to Netflix? Sign Up Now" : "Aready registered? Sign In Now"}
-          
+          {isSignInForm
+            ? "New to Netflix? Sign Up Now"
+            : "Aready registered? Sign In Now"}
         </p>
+
       </form>
 
       {/* form ends here */}
