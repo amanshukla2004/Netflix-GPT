@@ -1,1 +1,13 @@
 @import "tailwindcss";
+
+@keyframes rgb-border {
+  0% { border-color: red; }
+  33% { border-color: blue; }
+  66% { border-color: lime; }
+  100% { border-color: red; }
+}
+
+.rgb-animate {
+  border: 5px solid red;
+  animation: rgb-border 3s linear infinite;
+}

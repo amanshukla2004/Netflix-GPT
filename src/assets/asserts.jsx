@@ -6,3 +6,10 @@ export const netflixLogo = 'https://help.nflxext.com/helpcenter/OneTrust/oneTrus
 
 export const avtaar = 'https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png?20201013161117';
 
+export const API_OPTIONS = {
+  method: 'GET',
+  headers: {
+    accept: 'application/json',
+    Authorization: 'Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI3NDcwZTViMDEwMmNmODk0ZDdjZWNkNDA0ZmNjZTEzOSIsIm5iZiI6MTc3MTc3Njc1My4zNzY5OTk5LCJzdWIiOiI2OTliMmFmMTEwNzI5MTQ4YmJiMjhjMjAiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.Ma4Sx2vSF75iaqsKn8uxU9guYmSz6csL4c1XXcSo0Rc'
+  }
+};

@@ -28,14 +28,14 @@ const Login = () => {
 
   //
   const handleButtonClick = () => {
-    console.log(email);
-    console.log(password);
-    console.log(email.current.value);
-    console.log(password.current.value);
+    // console.log(email);
+    // console.log(password);
+    // console.log(email.current.value);
+    // console.log(password.current.value);
 
     // validate the form data
     const message = checkValidData(email.current.value, password.current.value);
-    console.log(message);
+    // console.log(message);
     setErrorMessage(message);
     if (message) return;
     //Sign in / Sign Up.
@@ -69,7 +69,7 @@ const Login = () => {
               // name and avtaar was null -> to solve that problem below and above are the two soln
               /* console.log(user);
               await user.reload(); */
-              navigate("/browse");
+              //navigate("/browse");
             })
             .catch((error) => {
               setErrorMessage(error.message);
@@ -89,7 +89,6 @@ const Login = () => {
       )
         .then((userCredential) => {
           const user = userCredential.user;
-          navigate("/browse");
         })
         .catch((error) => {
           const errorCode = error.code;
