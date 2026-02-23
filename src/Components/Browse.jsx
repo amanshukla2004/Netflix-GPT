@@ -7,7 +7,7 @@ const Browse = () => {
   useNowPlayingMovies();
 
   return (
-    <div>
+    <div className="p-0">
       <Header />
       <MainContainer />
       <SecondaryContainer />

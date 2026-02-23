@@ -12,3 +12,16 @@
   border: 8px solid red;
   animation: rgb-border 8s linear infinite;
 }
+
+
+
+/* Hide scrollbar for Chrome, Safari */
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+/* Hide scrollbar for IE, Edge */
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}

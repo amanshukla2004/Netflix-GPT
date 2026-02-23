@@ -14,7 +14,7 @@ const Header = () => {
   //after adding redux
   const dispatch = useDispatch();
   const navigate = useNavigate();
-  
+
   const user = useSelector((store) => store.user);
   const handleSignOut = () => {
     const auth = getAuth();
@@ -23,9 +23,9 @@ const Header = () => {
         //<Navigate to={"/"} />; what does this do, is this the rplacement for useNavigate
         //navigate("/");
       })
-      .catch( (error) => {
+      .catch((error) => {
         navigate("/error");
-      } ) ;
+      });
   };
 
   useEffect(() => {
@@ -47,18 +47,15 @@ const Header = () => {
       }
     });
     return () => unsubscribe();
-
-
   }, []);
 
-   
   return (
     <div
       className="fixed top-0 left-0 w-full z-50 
                     bg-gradient-to-b 
                     from-black 
                     to-transparent 
-                    px-6 py-4 flex items-center justify-between "
+                     py-4 flex items-center justify-between "
     >
       <img
         className="w-20 md:w-28 lg:w-44"
