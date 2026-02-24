@@ -9,6 +9,7 @@ import { useEffect } from "react";
 import { auth } from "../utils/firebase";
 import { useDispatch } from "react-redux";
 import { addUser, removeUser } from "../utils/userSlice";
+import { toggleGptSearchView } from "../utils/gptSlice";
 
 const Header = () => {
   //after adding redux
@@ -49,6 +50,11 @@ const Header = () => {
     return () => unsubscribe();
   }, []);
 
+  const handleGptSearchClick = () => {
+    // toggle gpt  search
+    dispatch(toggleGptSearchView());
+  };
+
   return (
     <div
       className="fixed top-0 left-0 w-full z-50 
@@ -63,7 +69,14 @@ const Header = () => {
         alt="netflix-logo"
       />
       {user && (
-        <div className="flex p-4 gap-2">
+        <div className="flex p-4 gap-6">
+          <button
+            className="bg-purple-700/60 px-6 rounded-2xl transition-all duration-200 hover:scale-110 hover:opacity-45 hover:text-white/70
+          "
+            onClick={handleGptSearchClick}
+          >
+            GPT search
+          </button>
           <img
             alt="avatar"
             src={user?.photoURL || avtaar}

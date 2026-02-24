@@ -3,8 +3,6 @@ import { API_OPTIONS } from "../assets/asserts";
 import { useDispatch } from "react-redux";
 import { addTrailerVideo } from "../utils/moviesSlice";
 
-
-
 const useMovieTrailer = (movieId) => {
   const dispatch = useDispatch();
   const getMovieVideos = async () => {
