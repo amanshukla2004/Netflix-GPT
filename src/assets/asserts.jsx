@@ -12,15 +12,16 @@ export const API_OPTIONS = {
   headers: {
     accept: "application/json",
     Authorization:
-      "Bearer eyJhbGciOiJIUzI1NiJ9.eyJhdWQiOiI3NDcwZTViMDEwMmNmODk0ZDdjZWNkNDA0ZmNjZTEzOSIsIm5iZiI6MTc3MTc3Njc1My4zNzY5OTk5LCJzdWIiOiI2OTliMmFmMTEwNzI5MTQ4YmJiMjhjMjAiLCJzY29wZXMiOlsiYXBpX3JlYWQiXSwidmVyc2lvbiI6MX0.Ma4Sx2vSF75iaqsKn8uxU9guYmSz6csL4c1XXcSo0Rc",
+      "Bearer " + import.meta.env.VITE_TMDB_KEY,
   },
 };
 
 export const IMG_CDN = "https://image.tmdb.org/t/p/w500";
 
-
 export const SUPPORTED_LANGUAGES = [
-  {identifier: 'english', name:"English"},
-  {identifier: 'hindi', name:"Hindi"},
-  {identifier: 'spanish', name:"Spanish"}
-]
+  { identifier: "english", name: "English" },
+  { identifier: "hindi", name: "Hindi" },
+  { identifier: "spanish", name: "Spanish" },
+];
+
+  //memoization

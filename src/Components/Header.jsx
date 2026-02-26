@@ -60,50 +60,53 @@ const Header = () => {
   const handleLanguageChange = (e) => {
     //console.log(e.target.value);
     dispatch(changeLanguage(e.target.value));
-
-  }
+  };
 
   return (
     <div
-      className="fixed top-0 left-0 w-full z-50 
+      className=" fixed top-0 left-0 w-full z-50 
                     bg-gradient-to-b 
                     from-black 
                     to-transparent 
-                     py-4 flex items-center justify-between "
+                     py-4 flex flex-col md:flex-row items-center md:justify-between "
     >
       <img
-        className="w-20 md:w-28 lg:w-44"
+        className="w-35 md:w-40 lg:w-44 "
         src={netflixLogo}
         alt="netflix-logo"
       />
       {user && (
-        <div className="flex p-4 gap-6">
-          {showGptSearch && (<select className="text-white " onChange={handleLanguageChange}>
-            
+        <div className="flex py-4 px-6 mx-2 gap-4 bg-gray-300/20   rounded-4xl ">
+          {showGptSearch && (
+            <select className="text-white " onChange={handleLanguageChange}>
               {SUPPORTED_LANGUAGES.map((lang) => (
-                <option className="text-gray-700" value={lang.identifier} key={lang.identifier}>
+                <option
+                  className="text-gray-700"
+                  value={lang.identifier}
+                  key={lang.identifier}
+                >
                   {lang.name}
                 </option>
               ))}
-           
-          </select>)}
+            </select>
+          )}
           <button
-            className="bg-purple-700/60 px-6 rounded-2xl transition-all duration-200 hover:scale-110 hover:opacity-45 hover:text-white/70
+            className="bg-white/60  py-2 px-3 rounded-2xl transition-all duration-200 hover:scale-110 hover:bg-white/90 hover:text-black 
           "
             onClick={handleGptSearchClick}
           >
-            {showGptSearch?"Home Page":"GPT search"}
+            {showGptSearch ? "Home Page" : "GPT search"}
           </button>
           <img
             alt="avatar"
             src={user?.photoURL || avtaar}
-            className="h-15 w-15"
+            className=" hidden lg:block h-10 w-10 "
           />
           <button
             onClick={handleSignOut}
-            className="font-bold text-2xl text-white"
+            className="font-bold text-lg  md:text-xl text-white "
           >
-            Sign out
+            Sign Out
           </button>
         </div>
       )}
