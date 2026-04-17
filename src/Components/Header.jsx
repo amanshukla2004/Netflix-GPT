@@ -75,7 +75,7 @@ const Header = () => {
         src={netflixLogo}
         alt="netflix-logo"
       />
-      {user && (
+      {/* {user && (
         <div className="flex py-4 px-6 mx-2 gap-4 bg-gray-300/20   rounded-4xl ">
           {showGptSearch && (
             <select className="text-white " onChange={handleLanguageChange}>
@@ -109,7 +109,55 @@ const Header = () => {
             Sign Out
           </button>
         </div>
-      )}
+      )} */}
+      {user && (
+  <div className="flex items-center py-2 px-3 gap-6 bg-black/40 backdrop-blur-lg rounded-full border border-white/10 shadow-2xl transition-all duration-500">
+    
+    {/* Language Selection - Styled Minimalist */}
+    {showGptSearch && (
+      <select 
+        className="bg-transparent text-white text-sm font-medium cursor-pointer outline-none hover:text-red-600 transition-colors px-2" 
+        onChange={handleLanguageChange}
+      >
+        {SUPPORTED_LANGUAGES.map((lang) => (
+          <option
+            className="bg-[#141414] text-white"
+            value={lang.identifier}
+            key={lang.identifier}
+          >
+            {lang.name}
+          </option>
+        ))}
+      </select>
+    )}
+
+    {/* GPT Search Toggle - Primary Action */}
+    <button
+      className="bg-red-600 text-white text-sm font-bold py-2 px-5 rounded-full shadow-lg 
+                 hover:bg-red-700 active:scale-95 transition-all duration-300"
+      onClick={handleGptSearchClick}
+    >
+      {showGptSearch ? "Home" : "GPT Search"}
+    </button>
+
+    {/* User Profile Info */}
+    <div className="flex items-center gap-3 group cursor-pointer">
+      <img
+        alt="avatar"
+        src={user?.photoURL || avtaar}
+        className="h-9 w-9 rounded-md object-cover ring-1 ring-white/20 group-hover:ring-white/50 transition-all"
+      />
+      
+      {/* Sign Out - Subtle Secondary Action */}
+      <button
+        onClick={handleSignOut}
+        className="hidden md:block text-sm font-medium text-gray-300 hover:text-white transition-colors"
+      >
+        Sign Out
+      </button>
+    </div>
+  </div>
+)}
     </div>
   );
 };
