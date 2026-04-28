@@ -12,17 +12,21 @@ const useNowPlayingMovies = () => {
   );
 
   const getNowPlayingMovies = async () => {
-    const data = await fetch(
-      "https://api.themoviedb.org/3/movie/now_playing?page=1",
-      API_OPTIONS,
-    );
+    try {
+      const data = await fetch(
+        "https://api.themoviedb.org/3/movie/now_playing?page=1",
+        API_OPTIONS,
+      );
 
-    const json = await data.json();
-    // console.log(json);
-    // json.results -> array of 20 movies
-    // console.log(json.results);
+      if (!data.ok) {
+        throw new Error("Failed to fetch movies: " + data.status);
+      }
 
-    dispatch(addNowPlayingMovies(json.results));
+      const json = await data.json();
+      dispatch(addNowPlayingMovies(json.results));
+    } catch (error) {
+      console.error("Error fetching now playing movies:", error);
+    }
   };
 
   useEffect(() => {

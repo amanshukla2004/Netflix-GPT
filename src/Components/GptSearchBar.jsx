@@ -188,15 +188,15 @@ const GptSearchBar = () => {
   const suggestions = [
     "90s Bollywood Hits",
     "Psychological Thrillers",
-    "Epic Sci-Fi Adventures",
-    "Romantic Melodies",
-    "Mind-Bending Horror",
   ];
 
   const searchMovieTMDB = async (movie) => {
+    if (!movie) return null;
     const data = await fetch(
-      `https://api.themoviedb.org/3/search/movie?query=${movie}&include_adult=false&language=en-US&page=1`,
-      API_OPTIONS,
+      `https://api.themoviedb.org/3/search/movie?query=${encodeURIComponent(
+        movie
+      )}&include_adult=false&language=en-US&page=1`,
+      API_OPTIONS
     );
     const json = await data.json();
     return json.results;
@@ -221,19 +221,19 @@ const GptSearchBar = () => {
       
       Instructions:
       1. Analyze the user's intent (genre, mood, era, or specific actors).
-      2. Recommend 5 diverse and highly-rated movies that strictly match the query.
+      2. Recommend 2 diverse and highly-rated movies that strictly match the query.
       3. If the query is about "Bollywood" or "Indian" cinema, prioritize popular Hindi films.
       4. Output format: Provide ONLY the movie names, separated by commas. 
       5. STRICT RULE: No labels, no numbering, no descriptions, and no introductory text.
       
       Example Output: Inception, Interstellar, The Prestige, Memento, Dunkirk`;
 
-      const response = await client.responses.create({
-        model: "openai/gpt-oss-20b",
-        input: gptQuery,
+      const response = await client.chat.completions.create({
+        model: "llama-3.3-70b-versatile", // Standard Groq model name, or use your preferred one
+        messages: [{ role: "user", content: gptQuery }],
       });
 
-      const resultText = response.output_text || "";
+      const resultText = response.choices?.[0]?.message?.content || "";
       gptMovies = resultText.split(",").map((m) => m.trim()).filter(m => m.length > 0);
     } catch (error) {
       console.error("GPT Search Error:", error);
@@ -274,10 +274,9 @@ const GptSearchBar = () => {
           <button
             disabled={isLoading}
             className={`mr-1 px-8 py-3 rounded-full font-semibold transition-all duration-300 flex items-center gap-2
-              ${
-                isLoading
-                  ? "bg-white/10 text-gray-400 cursor-not-allowed"
-                  : "bg-white text-black hover:bg-red-600 hover:text-white shadow-xl active:scale-95"
+              ${isLoading
+                ? "bg-white/10 text-gray-400 cursor-not-allowed"
+                : "bg-white text-black hover:bg-red-600 hover:text-white shadow-xl active:scale-95"
               }
             `}
             onClick={handleGptSearchClick}

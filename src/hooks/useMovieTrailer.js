@@ -30,7 +30,9 @@ const useMovieTrailer = (movieId) => {
   };
 
   useEffect(() => {
-    getMovieVideos();
+    if (movieId) {
+      getMovieVideos();
+    }
   }, [movieId]);
 };
 

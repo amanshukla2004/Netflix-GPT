@@ -10,17 +10,21 @@ const usePopularMovies = () => {
   const popularMovies = useSelector(store => store.movies.popularMovies);
 
   const getPopularMovies = async () => {
-    const data = await fetch(
-      "https://api.themoviedb.org/3/movie/popular?language=en-US&page=1",
-      API_OPTIONS,
-    );
+    try {
+      const data = await fetch(
+        "https://api.themoviedb.org/3/movie/popular?language=en-US&page=1",
+        API_OPTIONS,
+      );
 
-    const json = await data.json();
-    // console.log(json);
-    // json.results -> array of 20 movies
-    // console.log(json.results);
+      if (!data.ok) {
+        throw new Error("Failed to fetch popular movies: " + data.status);
+      }
 
-    dispatch(addPopularVideo(json.results));
+      const json = await data.json();
+      dispatch(addPopularVideo(json.results));
+    } catch (error) {
+      console.error("Error fetching popular movies:", error);
+    }
   };
 
   useEffect(() => {

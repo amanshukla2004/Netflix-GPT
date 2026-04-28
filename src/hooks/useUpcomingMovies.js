@@ -10,17 +10,21 @@ const useUpcomingMovies = () => {
   const upcomingMovies = useSelector(store => store.movies.upcomingMovies);
 
   const getUpcomingMovies = async () => {
-    const data = await fetch(
-      "https://api.themoviedb.org/3/movie/upcoming",
-      API_OPTIONS,
-    );
+    try {
+      const data = await fetch(
+        "https://api.themoviedb.org/3/movie/upcoming",
+        API_OPTIONS,
+      );
 
-    const json = await data.json();
-    // console.log(json);
-    // json.results -> array of 20 movies
-    // console.log(json.results);
+      if (!data.ok) {
+        throw new Error("Failed to fetch upcoming movies: " + data.status);
+      }
 
-    dispatch(addUpcomingVideo(json.results));
+      const json = await data.json();
+      dispatch(addUpcomingVideo(json.results));
+    } catch (error) {
+      console.error("Error fetching upcoming movies:", error);
+    }
   };
 
   useEffect(() => {
