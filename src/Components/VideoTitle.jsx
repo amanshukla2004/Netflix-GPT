@@ -1,6 +1,7 @@
 import React from "react";
+import { Link } from "react-router-dom";
 
-const VideoTitle = ({ title, overview }) => {
+const VideoTitle = ({ title, overview, movieId }) => {
   // return (
   //   <div className="pt-[15%] px-24 absolute text-white bg-gradient-to-r from-black/100 w-full -full aspect-video ">
   //     <h1 className="text-6xl font-bold ">{title}</h1>
@@ -69,6 +70,7 @@ const VideoTitle = ({ title, overview }) => {
              Play
           </button>
 
+          <Link to={"/movie/" + movieId}>
           <button
             className="bg-gray-600/70 text-white
                            px-5 md:px-7 py-2 md:py-3
@@ -79,6 +81,7 @@ const VideoTitle = ({ title, overview }) => {
           >
             More Info
           </button>
+          </Link>
         </div>
       </div>
     );

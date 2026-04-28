@@ -1,5 +1,6 @@
 import Login from "./Login";
 import Browse from "./Browse";
+import MovieDetail from "./MovieDetail";
 
 import { createBrowserRouter, useNavigate } from "react-router-dom";
 import { RouterProvider } from "react-router-dom";
@@ -15,6 +16,10 @@ const appRouter = createBrowserRouter([
   {
     path: "/browse",
     element: <Browse />,
+  },
+  {
+    path: "/movie/:movieId",
+    element: <MovieDetail />,
   },
 ]);
 

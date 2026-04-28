@@ -43,7 +43,9 @@ const Header = () => {
             photoURL: photoURL,
           }),
         );
-        navigate("/browse");
+        if (window.location.pathname === "/") {
+          navigate("/browse");
+        }
       } else {
         dispatch(removeUser());
         navigate("/");

@@ -181,8 +181,17 @@ import client from "../utils/openai";
 const GptSearchBar = () => {
   const dispatch = useDispatch();
   const [isLoading, setIsLoading] = useState(false);
+  const [searchText, setSearchText] = useState("");
   const langKey = useSelector((store) => store.config.lang);
-  const searchText = useRef(null);
+
+
+  const suggestions = [
+    "90s Bollywood Hits",
+    "Psychological Thrillers",
+    "Epic Sci-Fi Adventures",
+    "Romantic Melodies",
+    "Mind-Bending Horror",
+  ];
 
   const searchMovieTMDB = async (movie) => {
     const data = await fetch(
@@ -193,26 +202,41 @@ const GptSearchBar = () => {
     return json.results;
   };
 
-  const handleGptSearchClick = async () => {
-    const query = searchText.current.value;
+  const handleGptSearchClick = async (suggestedQuery) => {
+    // Determine the query source: either the suggestion chip (string) or the current search box state
+    const query = typeof suggestedQuery === "string" ? suggestedQuery : searchText;
     if (!query) return;
+
+    // If it's a suggestion chip, update the input box to show the suggested text
+    if (typeof suggestedQuery === "string") {
+      setSearchText(suggestedQuery);
+    }
 
     setIsLoading(true);
     let gptMovies = [];
 
     try {
-      //const gptQuery = `Act as a Movie Recommendation system for: ${query}. Suggest 3 names, try if the movie is in bollywood give preference to that and if the query contains the exact name of the movie then give result related to that and then there is no need for 3 name suggestin, comma separated.`;
-      const gptQuery = `Role: Movie Recommender. Input: ${query}. 
-                Constraints: 
-                1. If input = movie name, return that name ONLY.
-                2. Else, suggest 3 movies (Prefer Bollywood).
-                3. Output format: Comma-separated names only. No intro.`;
+      const gptQuery = `Act as a professional movie recommendation system. 
+      User Query: "${query}"
+      
+      Instructions:
+      1. Analyze the user's intent (genre, mood, era, or specific actors).
+      2. Recommend 5 diverse and highly-rated movies that strictly match the query.
+      3. If the query is about "Bollywood" or "Indian" cinema, prioritize popular Hindi films.
+      4. Output format: Provide ONLY the movie names, separated by commas. 
+      5. STRICT RULE: No labels, no numbering, no descriptions, and no introductory text.
+      
+      Example Output: Inception, Interstellar, The Prestige, Memento, Dunkirk`;
+
       const response = await client.responses.create({
         model: "openai/gpt-oss-20b",
         input: gptQuery,
       });
-      gptMovies = response.output_text.split(",").map((m) => m.trim());
+
+      const resultText = response.output_text || "";
+      gptMovies = resultText.split(",").map((m) => m.trim()).filter(m => m.length > 0);
     } catch (error) {
+      console.error("GPT Search Error:", error);
       gptMovies = ["Raaz", "1920", "Ek Thi Daayan"];
     }
 
@@ -240,7 +264,8 @@ const GptSearchBar = () => {
           <span className="pl-5 text-xl">✨</span>
 
           <input
-            ref={searchText}
+            value={searchText}
+            onChange={(e) => setSearchText(e.target.value)}
             type="text"
             className="flex-grow px-4 py-3 bg-transparent text-white placeholder-gray-400 focus:outline-none text-lg font-light tracking-wide"
             placeholder={lang[langKey].gptSearchPlaceHolder}
@@ -264,6 +289,19 @@ const GptSearchBar = () => {
             )}
           </button>
         </form>
+
+        {/* Suggestion Chips */}
+        <div className="mt-8 flex flex-wrap justify-center gap-3">
+          {suggestions.map((suggestion) => (
+            <button
+              key={suggestion}
+              onClick={() => handleGptSearchClick(suggestion)}
+              className="px-4 py-2 bg-white/10 hover:bg-white/20 border border-white/20 rounded-full text-white text-sm transition-all duration-300 hover:scale-105 active:scale-95"
+            >
+              {suggestion}
+            </button>
+          ))}
+        </div>
       </div>
     </div>
   );

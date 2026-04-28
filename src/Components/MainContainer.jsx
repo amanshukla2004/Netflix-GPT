@@ -28,6 +28,7 @@ const MainContainer = () => {
       <VideoTitle
         title={original_title}
         overview={overview}
+        movieId={id}
       />
       
       <div className="absolute inset-0 -z-10">

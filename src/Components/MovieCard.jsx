@@ -119,6 +119,7 @@ export default MovieCard;
 import { IMG_CDN, API_OPTIONS } from "../assets/asserts"; // Assuming your API options are here
 
 import { useEffect, useState, useRef } from "react";
+import { Link } from "react-router-dom";
 
 
 const MovieCard = ({ movie }) => {
@@ -154,6 +155,7 @@ const MovieCard = ({ movie }) => {
   if (!movie?.poster_path) return null;
 
   return (
+    <Link to={"/movie/" + movie.id}>
     <div 
       className="relative w-36 md:w-48 flex-shrink-0 transition-all duration-300"
       onMouseEnter={handleMouseEnter}
@@ -217,6 +219,7 @@ const MovieCard = ({ movie }) => {
         </div>
       )}
     </div>
+    </Link>
   );
 };
 
