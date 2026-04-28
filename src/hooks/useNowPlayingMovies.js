@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 
-import { API_OPTIONS } from "../assets/asserts";
+import { API_OPTIONS, TMDB_API_KEY } from "../assets/asserts";
 import { useDispatch, useSelector } from "react-redux";
-import { addNowPlayingMovies } from "../utils/moviesSlice";
+import { addNowPlayingMovies, setError } from "../utils/moviesSlice";
 
 const useNowPlayingMovies = () => {
   const dispatch = useDispatch();
@@ -12,25 +12,35 @@ const useNowPlayingMovies = () => {
   );
 
   const getNowPlayingMovies = async () => {
-    try {
-      const data = await fetch(
-        "https://api.themoviedb.org/3/movie/now_playing?page=1",
-        API_OPTIONS,
-      );
+    const url = `https://api.themoviedb.org/3/movie/now_playing?api_key=${TMDB_API_KEY}&page=1`;
+    
+    // CORS Proxy fallback for mobile networks
+    const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(url)}`;
 
-      if (!data.ok) {
-        throw new Error("Failed to fetch movies: " + data.status);
+    try {
+      console.log("Attempting to fetch movies...");
+      let response = await fetch(url, API_OPTIONS);
+
+      // If direct fetch fails (common on mobile CORS), try via proxy
+      if (!response.ok) {
+        console.warn("Direct fetch failed, trying via CORS proxy...");
+        response = await fetch(proxyUrl);
       }
 
-      const json = await data.json();
+      if (!response.ok) {
+        throw new Error("Failed to fetch movies after proxy attempt: " + response.status);
+      }
+
+      const json = await response.json();
       dispatch(addNowPlayingMovies(json.results));
     } catch (error) {
-      console.error("Error fetching now playing movies:", error);
+      console.error("CORS/Network Error:", error.message);
+      dispatch(setError("Network error. Your mobile network might be blocking TMDB. Try Wi-Fi or a VPN."));
     }
   };
 
   useEffect(() => {
-    !nowPlayingMovies &&  getNowPlayingMovies();
+    !nowPlayingMovies && getNowPlayingMovies();
   }, []);
 };
 

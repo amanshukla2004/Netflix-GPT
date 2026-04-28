@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 
-import { API_OPTIONS } from "../assets/asserts";
+import { API_OPTIONS, TMDB_API_KEY } from "../assets/asserts";
 import { useDispatch, useSelector } from "react-redux";
-import { addPopularVideo } from "../utils/moviesSlice";
+import { addPopularVideo, setError } from "../utils/moviesSlice";
 
 const usePopularMovies = () => {
   const dispatch = useDispatch();
@@ -10,20 +10,25 @@ const usePopularMovies = () => {
   const popularMovies = useSelector(store => store.movies.popularMovies);
 
   const getPopularMovies = async () => {
-    try {
-      const data = await fetch(
-        "https://api.themoviedb.org/3/movie/popular?language=en-US&page=1",
-        API_OPTIONS,
-      );
+    const url = `https://api.themoviedb.org/3/movie/popular?api_key=${TMDB_API_KEY}&language=en-US&page=1`;
+    const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(url)}`;
 
-      if (!data.ok) {
-        throw new Error("Failed to fetch popular movies: " + data.status);
+    try {
+      let response = await fetch(url, API_OPTIONS);
+
+      if (!response.ok) {
+        response = await fetch(proxyUrl);
       }
 
-      const json = await data.json();
+      if (!response.ok) {
+        throw new Error("Failed to fetch popular movies: " + response.status);
+      }
+
+      const json = await response.json();
       dispatch(addPopularVideo(json.results));
     } catch (error) {
-      console.error("Error fetching popular movies:", error);
+      console.error("Error fetching popular movies:", error.message);
+      dispatch(setError("Failed to load popular movies."));
     }
   };
 

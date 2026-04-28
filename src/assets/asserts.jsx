@@ -7,6 +7,8 @@ export const netflixLogo =
 export const avtaar =
   "https://upload.wikimedia.org/wikipedia/commons/0/0b/Netflix-avatar.png?_=20201013161117";
 
+export const TMDB_API_KEY = "7470e5b0102cf894d7cecd404fcce139";
+
 export const API_OPTIONS = {
   method: "GET",
   headers: {
@@ -14,6 +16,7 @@ export const API_OPTIONS = {
     Authorization:
       "Bearer " + import.meta.env.VITE_TMDB_KEY,
   },
+  referrerPolicy: "no-referrer",
 };
 
 export const IMG_CDN = "https://image.tmdb.org/t/p/w500";

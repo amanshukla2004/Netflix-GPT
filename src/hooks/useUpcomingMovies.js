@@ -1,8 +1,8 @@
 import { useEffect } from "react";
 
-import { API_OPTIONS } from "../assets/asserts";
+import { API_OPTIONS, TMDB_API_KEY } from "../assets/asserts";
 import { useDispatch, useSelector } from "react-redux";
-import { addUpcomingVideo } from "../utils/moviesSlice";
+import { addUpcomingVideo, setError } from "../utils/moviesSlice";
 
 const useUpcomingMovies = () => {
   const dispatch = useDispatch();
@@ -10,20 +10,25 @@ const useUpcomingMovies = () => {
   const upcomingMovies = useSelector(store => store.movies.upcomingMovies);
 
   const getUpcomingMovies = async () => {
-    try {
-      const data = await fetch(
-        "https://api.themoviedb.org/3/movie/upcoming",
-        API_OPTIONS,
-      );
+    const url = `https://api.themoviedb.org/3/movie/upcoming?api_key=${TMDB_API_KEY}`;
+    const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(url)}`;
 
-      if (!data.ok) {
-        throw new Error("Failed to fetch upcoming movies: " + data.status);
+    try {
+      let response = await fetch(url, API_OPTIONS);
+
+      if (!response.ok) {
+        response = await fetch(proxyUrl);
       }
 
-      const json = await data.json();
+      if (!response.ok) {
+        throw new Error("Failed to fetch upcoming movies: " + response.status);
+      }
+
+      const json = await response.json();
       dispatch(addUpcomingVideo(json.results));
     } catch (error) {
-      console.error("Error fetching upcoming movies:", error);
+      console.error("Error fetching upcoming movies:", error.message);
+      dispatch(setError("Failed to load upcoming movies."));
     }
   };
 
