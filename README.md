@@ -81,15 +81,7 @@ Powered by **Redux Toolkit** for efficient data fetching, caching, and seamless 
 
 ---
 
-## 📸 Screenshots
 
-| Login Page | Browse Movies |
-| :---: | :---: |
-| ![Login Screenshot](https://placehold.co/600x400?text=Login+Page) | ![Browse Screenshot](https://placehold.co/600x400?text=Browse+Movies) |
-
-| GPT Search | Multi-Language Support |
-| :---: | :---: |
-| ![GPT Search](https://placehold.co/600x400?text=GPT+Search) | ![Language Support](https://placehold.co/600x400?text=Multi-Language+UI) |
 
 ---
 
