@@ -24,11 +24,6 @@ Robust user management powered by **Firebase Authentication**. Sign up, sign in,
 - **Categorized Movie Rows**: Explore Now Playing, Popular, Top Rated, and Upcoming movies.
 - **Responsive Design**: Fully optimized for mobile, tablet, and desktop screens using **Tailwind CSS 4**.
 
-### 🌐 Multi-Language Support
-Catering to a global audience with support for:
-- 🇺🇸 English
-- 🇮🇳 Hindi
-- 🇪🇸 Spanish
 
 ### ⚡ State Management
 Powered by **Redux Toolkit** for efficient data fetching, caching, and seamless state transitions across the application.
@@ -44,6 +39,17 @@ Powered by **Redux Toolkit** for efficient data fetching, caching, and seamless 
 - **Routing**: React Router DOM 7
 
 ---
+## Screenshots
+![Sign Up Page](screenshots/signUp.png)
+![Login Page](screenshots/logIn.png)
+
+![Home Page](screenshots/browse.png)
+![Home Page](screenshots/browse-scroll.png)
+
+![Movie Info Page](screenshots/movieInfo.png)
+![Movie Info Page](screenshots/movie-info2.png)
+![GPT Search Page](screenshots/gpt-search.png)
+
 
 ## 🚀 Getting Started
 
@@ -78,20 +84,19 @@ Powered by **Redux Toolkit** for efficient data fetching, caching, and seamless 
    ```bash
    npm run dev
    ```
-
 ---
-
-
-
 ---
 
 ## 🗺️ Roadmap
 - [ ] Implement individual movie detail pages
 - [ ] Add "My Watchlist" functionality
 - [ ] Integrate trailer playback within GPT search results
-- [ ] Voice-activated GPT search
+- [ ] GPT search
 
 ---
+
+
+
 
 ## 📄 License
 This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.

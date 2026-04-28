@@ -1,12 +1,12 @@
 import { useEffect, useState } from "react";
-import { API_OPTIONS } from "../assets/asserts";
+import { API_OPTIONS, TMDB_API_KEY } from "../assets/asserts";
 import { useDispatch, useSelector } from "react-redux";
 import { addTrailerVideo } from "../utils/moviesSlice";
 
 const useMovieTrailer = (movieId) => {
   const dispatch = useDispatch();
 
-  const trailerVideo = useSelector(store => store.movies.trailerVideo);
+  // const trailerVideo = useSelector(store => store.movies.trailerVideo);
 
   const getMovieVideos = async () => {
     const url = `https://api.themoviedb.org/3/movie/${movieId}/videos?api_key=${TMDB_API_KEY}&language=en-US`;
