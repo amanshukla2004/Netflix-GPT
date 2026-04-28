@@ -69,3 +69,5 @@ coverage/
 # HELP.md
 HELP.md
 HELP.md
+
+.cache

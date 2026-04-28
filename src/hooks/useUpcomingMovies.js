@@ -14,9 +14,14 @@ const useUpcomingMovies = () => {
     const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(url)}`;
 
     try {
-      let response = await fetch(url, API_OPTIONS);
+      let response;
+      try {
+        response = await fetch(url, API_OPTIONS);
+      } catch (e) {
+        console.warn("Direct fetch blocked, trying proxy...");
+      }
 
-      if (!response.ok) {
+      if (!response || !response.ok) {
         response = await fetch(proxyUrl);
       }
 

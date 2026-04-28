@@ -9,24 +9,35 @@ const useMovieTrailer = (movieId) => {
   const trailerVideo = useSelector(store => store.movies.trailerVideo);
 
   const getMovieVideos = async () => {
-    const data = await fetch(
-      "https://api.themoviedb.org/3/movie/" +
-        movieId +
-        "/videos?language=en-US",
-      API_OPTIONS,
-    );
-    const json = await data.json();
-    // console.log(json);
+    const url = `https://api.themoviedb.org/3/movie/${movieId}/videos?api_key=${TMDB_API_KEY}&language=en-US`;
+    const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(url)}`;
 
-    //console.log("trailer is here");
-    const filteredData = json.results.filter(
-      (video) => video.type === "Trailer",
-    );
+    try {
+      let response;
+      try {
+        response = await fetch(url, API_OPTIONS);
+      } catch (e) {
+        console.warn("Direct fetch for trailer failed, trying proxy...");
+      }
 
-    const trailer = filteredData.length ? filteredData[0] : json.results[0];
-    //console.log("hello", filteredData);
-    //m1 - setTrailerId(trailer.key);
-    dispatch(addTrailerVideo(trailer));
+      if (!response || !response.ok) {
+        response = await fetch(proxyUrl);
+      }
+
+      if (!response.ok) {
+        throw new Error("Failed to fetch trailer: " + response.status);
+      }
+
+      const json = await response.json();
+      const filteredData = json.results?.filter((video) => video.type === "Trailer");
+      const trailer = filteredData?.length ? filteredData[0] : json.results?.[0];
+
+      if (trailer) {
+        dispatch(addTrailerVideo(trailer));
+      }
+    } catch (error) {
+      console.error("Error fetching trailer:", error.message);
+    }
   };
 
   useEffect(() => {

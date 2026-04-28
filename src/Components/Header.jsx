@@ -48,7 +48,10 @@ const Header = () => {
         }
       } else {
         dispatch(removeUser());
-        navigate("/");
+        // Only redirect to login if we are not already there
+        if (window.location.pathname !== "/") {
+          navigate("/");
+        }
       }
     });
     return () => unsubscribe();

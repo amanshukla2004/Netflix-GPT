@@ -13,29 +13,33 @@ const useNowPlayingMovies = () => {
 
   const getNowPlayingMovies = async () => {
     const url = `https://api.themoviedb.org/3/movie/now_playing?api_key=${TMDB_API_KEY}&page=1`;
-    
-    // CORS Proxy fallback for mobile networks
     const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(url)}`;
 
     try {
       console.log("Attempting to fetch movies...");
-      let response = await fetch(url, API_OPTIONS);
+      let response;
 
-      // If direct fetch fails (common on mobile CORS), try via proxy
-      if (!response.ok) {
-        console.warn("Direct fetch failed, trying via CORS proxy...");
+      try {
+        response = await fetch(url, API_OPTIONS);
+      } catch (e) {
+        console.warn("Direct fetch threw error (likely blocked), trying proxy...", e);
+      }
+
+      // If direct fetch failed or threw, use the proxy
+      if (!response || !response.ok) {
+        console.log("Using CORS proxy fallback...");
         response = await fetch(proxyUrl);
       }
 
       if (!response.ok) {
-        throw new Error("Failed to fetch movies after proxy attempt: " + response.status);
+        throw new Error("Failed to fetch movies: " + response.status);
       }
 
       const json = await response.json();
       dispatch(addNowPlayingMovies(json.results));
     } catch (error) {
       console.error("CORS/Network Error:", error.message);
-      dispatch(setError("Network error. Your mobile network might be blocking TMDB. Try Wi-Fi or a VPN."));
+      dispatch(setError("Network error. TMDB is blocked on this network. Please try Wi-Fi or a VPN."));
     }
   };
 
