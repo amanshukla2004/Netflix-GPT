@@ -10,10 +10,9 @@ const useMovieTrailer = (movieId) => {
 
   const getMovieVideos = async () => {
     const url = `https://api.themoviedb.org/3/movie/${movieId}/videos?api_key=${TMDB_API_KEY}&language=en-US`;
-    const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(url)}`;
 
     try {
-      const response = await fetch(proxyUrl);
+      const response = await fetch(url);
 
       if (!response.ok) {
         throw new Error("Failed to fetch trailer: " + response.status);

@@ -1,6 +1,6 @@
 import React, { useEffect, useState } from "react";
 import { useParams, useNavigate } from "react-router-dom";
-import { API_OPTIONS, IMG_CDN } from "../assets/asserts";
+import { TMDB_API_KEY, IMG_CDN } from "../assets/asserts";
 import Header from "./Header";
 import MovieList from "./MovieList";
 
@@ -24,8 +24,7 @@ const MovieDetail = () => {
   const fetchMovieDetails = async () => {
     try {
       const data = await fetch(
-        `https://api.themoviedb.org/3/movie/${movieId}?language=en-US`,
-        API_OPTIONS
+        `https://api.themoviedb.org/3/movie/${movieId}?language=en-US&api_key=${TMDB_API_KEY}`
       );
       const json = await data.json();
       setMovie(json);
@@ -37,8 +36,7 @@ const MovieDetail = () => {
   const fetchMovieTrailer = async () => {
     try {
       const data = await fetch(
-        `https://api.themoviedb.org/3/movie/${movieId}/videos?language=en-US`,
-        API_OPTIONS
+        `https://api.themoviedb.org/3/movie/${movieId}/videos?language=en-US&api_key=${TMDB_API_KEY}`
       );
       const json = await data.json();
       const trailerVideo = json.results?.find((v) => v.type === "Trailer") || json.results?.[0];
@@ -51,8 +49,7 @@ const MovieDetail = () => {
   const fetchCredits = async () => {
     try {
       const data = await fetch(
-        `https://api.themoviedb.org/3/movie/${movieId}/credits?language=en-US`,
-        API_OPTIONS
+        `https://api.themoviedb.org/3/movie/${movieId}/credits?language=en-US&api_key=${TMDB_API_KEY}`
       );
       const json = await data.json();
       setCast(json.cast?.slice(0, 10)); // Get top 10 actors
@@ -66,8 +63,7 @@ const MovieDetail = () => {
   const fetchSimilarMovies = async () => {
     try {
       const data = await fetch(
-        `https://api.themoviedb.org/3/movie/${movieId}/similar?language=en-US&page=1`,
-        API_OPTIONS
+        `https://api.themoviedb.org/3/movie/${movieId}/similar?language=en-US&page=1&api_key=${TMDB_API_KEY}`
       );
       const json = await data.json();
       setSimilarMovies(json.results);
