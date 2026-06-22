@@ -11,10 +11,10 @@ const usePopularMovies = () => {
 
   const getPopularMovies = async () => {
     const url = `https://api.themoviedb.org/3/movie/popular?api_key=${TMDB_API_KEY}&language=en-US&page=1`;
-    const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+    const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(url)}`;
 
     try {
-      const response = await fetch(proxyUrl, API_OPTIONS);
+      const response = await fetch(proxyUrl);
 
       if (!response.ok) {
         throw new Error("Failed to fetch popular movies: " + response.status);

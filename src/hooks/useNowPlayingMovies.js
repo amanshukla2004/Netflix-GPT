@@ -13,11 +13,13 @@ const useNowPlayingMovies = () => {
 
   const getNowPlayingMovies = async () => {
     const url = `https://api.themoviedb.org/3/movie/now_playing?api_key=${TMDB_API_KEY}&page=1`;
-    const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
+    const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(url)}`;
 
     try {
       console.log("Attempting to fetch movies...");
-      const response = await fetch(proxyUrl, API_OPTIONS);
+      // Removed API_OPTIONS to avoid CORS preflight OPTIONS request which often fails on proxies.
+      // The api_key is already in the URL, so Authorization header is not needed.
+      const response = await fetch(proxyUrl);
       
       if (!response.ok) {
         throw new Error("Failed to fetch movies: " + response.status);
