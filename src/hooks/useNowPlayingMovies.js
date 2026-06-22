@@ -13,24 +13,12 @@ const useNowPlayingMovies = () => {
 
   const getNowPlayingMovies = async () => {
     const url = `https://api.themoviedb.org/3/movie/now_playing?api_key=${TMDB_API_KEY}&page=1`;
-    const proxyUrl = `https://corsproxy.io/?${encodeURIComponent(url)}`;
+    const proxyUrl = `https://api.allorigins.win/raw?url=${encodeURIComponent(url)}`;
 
     try {
       console.log("Attempting to fetch movies...");
-      let response;
-
-      try {
-        response = await fetch(url, API_OPTIONS);
-      } catch (e) {
-        console.warn("Direct fetch threw error (likely blocked), trying proxy...", e);
-      }
-
-      // If direct fetch failed or threw, use the proxy
-      if (!response || !response.ok) {
-        console.log("Using CORS proxy fallback...");
-        response = await fetch(proxyUrl);
-      }
-
+      const response = await fetch(proxyUrl, API_OPTIONS);
+      
       if (!response.ok) {
         throw new Error("Failed to fetch movies: " + response.status);
       }
